@@ -28,6 +28,7 @@ const Games = lazy(() => import("./pages/Games"));
 const Svet = lazy(() => import("./pages/Svet"));
 const Pevnost = lazy(() => import("./pages/Pevnost"));
 const Hliadka = lazy(() => import("./pages/Hliadka"));
+const OauthSouhlas = lazy(() => import("./pages/OauthSouhlas"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient({
@@ -74,6 +75,8 @@ const App = () => (
               <Route path="/pevnost" element={<Pevnost />} />
               <Route path="/hliadka" element={<Hliadka />} />
               <Route path="/admin/clenovia" element={<AdminClenovia />} />
+              {/* Hra se přihlašuje přes Kamosféru: dítě tu povolí, co hra uvidí. */}
+              <Route path="/oauth/souhlas" element={<OauthSouhlas />} />
               {/* Pre dospelých bez účtu — brána ich nechá tak. */}
               <Route path="/suhlas/:token" element={<Suhlas />} />
               <Route path="/dovernik/pozvanka/:invite" element={<DovernikPozvanka />} />
