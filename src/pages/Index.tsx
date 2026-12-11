@@ -10,6 +10,8 @@ import { AuthModal } from '@/components/auth/AuthModal';
 import { Landing } from '@/components/landing/Landing';
 import { FloatingGameMenu } from '@/components/games/FloatingGameMenu';
 import { Loader2 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { PENDING_CONSENT_KEY } from '@/lib/oauthApps';
 
 interface Profile {
   username: string;
@@ -22,6 +24,21 @@ const Index = () => {
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authTab, setAuthTab] = useState<'login' | 'signup'>('login');
   const [currentProfile, setCurrentProfile] = useState<Profile | null>(null);
+  const navigate = useNavigate();
+
+  // Přihlášení přes Google vrací na úvodní stránku. Když dítě předtím
+  // povolovalo hru (/oauth/souhlas), vrátit ho tam.
+  useEffect(() => {
+    if (!user) return;
+    let pending: string | null = null;
+    try {
+      pending = sessionStorage.getItem(PENDING_CONSENT_KEY);
+      sessionStorage.removeItem(PENDING_CONSENT_KEY);
+    } catch {
+      /* bez úložiště nic */
+    }
+    if (pending) navigate(`/oauth/souhlas?authorization_id=${encodeURIComponent(pending)}`, { replace: true });
+  }, [user, navigate]);
 
   useEffect(() => {
     const fetchProfile = async () => {

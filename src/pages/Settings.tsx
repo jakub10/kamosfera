@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { GuardianCard } from '@/components/safety/GuardianCard';
+import { AppAccessCard } from '@/components/safety/AppAccessCard';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { Sidebar } from '@/components/social/Sidebar';
@@ -212,6 +213,7 @@ const Settings = () => {
           <h1 className="text-3xl font-bold">Nastavení</h1>
 
           <GuardianCard />
+          <AppAccessCard />
 
           <Card>
             <CardHeader>
